@@ -7,6 +7,9 @@ export const handleSignInWithGoogleClick = async () => {
 };
 
 export const postLogin = (result: any) => {
-  localStorage.setItem(ACCESS_TOKEN_LOCAL_STORAGE, result.data.access_token);
-  
+  const accessToken = result?.data?.access_token || result?.data?.authToken;
+
+  if (accessToken) {
+    localStorage.setItem(ACCESS_TOKEN_LOCAL_STORAGE, accessToken);
+  }
 };

@@ -1,6 +1,5 @@
 import axios from "axios";
 import { ACCESS_TOKEN_LOCAL_STORAGE } from "../constants/common";
-import { Navigate } from "react-router";
 
 const http = axios.create({
   baseURL: process.env.REACT_APP_BACKEND_URL,
@@ -21,11 +20,16 @@ http.interceptors.response.use(
     return config;
   },
   (error) => {
-    if (error.status === 401 || error.response.status === 401) {
+    const status = error?.response?.status ?? error?.status;
+
+    if (status === 401) {
       localStorage.removeItem(ACCESS_TOKEN_LOCAL_STORAGE);
-      Navigate({ to: "/" });
-      return;
+
+      if (window.location.pathname !== "/") {
+        window.location.assign("/");
+      }
     }
+
     return Promise.reject(error);
   }
 );
